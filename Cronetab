@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Percorso del file di log
+LOGFILE="/home/asse/log.txt"
+
+# Data e ora correnti
+DATE=$(date "+%Y-%m-%d %H:%M:%S")
+
+# --- Temperatura simulata ---
+# Genera un valore casuale tra 40°C e 60°C
+TEMP=$((40 + RANDOM % 21))
+
+# --- Banda di rete ---
+# Imposta la tua interfaccia di rete (verifica con: ip a)
+IFACE="enp0s3"
+BANDWIDTH=$(ifstat -i "$IFACE" 1 1 | awk 'NR==3 {printf "RX=%sKB/s TX=%sKB/s", $1, $2}')
+
+# --- Scrittura nel log ---
+echo "$DATE - Temp: ${TEMP}°C - $BANDWIDTH" >> "$LOGFILE"

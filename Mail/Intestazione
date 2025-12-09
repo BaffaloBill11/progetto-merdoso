@@ -1,0 +1,26 @@
+╔════════════════════════════════════════════╗
+║            🧾 BACKUP REPORT               ║
+╠════════════════════════════════════════════╣
+  💻 Server:  asseserver
+  🕒 Avvio:   2025-11-06 09:44:01
+╚════════════════════════════════════════════╝
+
+📂  CONTENUTO CARTELLA BACKUP:
+ - Allegato_A_Michele_Fabbroni.pdf.tar.gz
+ - mbox_mv.txt.tar.gz
+ - milannnnnn.jpg.tar.gz
+ - photo.jpg.tar.gz
+ - Screenshot_2025-10-23_112741.png.tar.gz
+
+📊  RIEPILOGO:
+Totale file: 5
+Spazio totale usato: 6.5M
+Durata: 0m 1s
+Fine: 2025-11-06 09:44:01
+Stato finale: ✅ Backup completato con successo
+
+🌡️  TEMPERATURA  51.14 °C
+📶  BANDA: 55.71 Mbps
+╔════════════════════════════════════════════╗
+║  Backup eseguito automaticamente con cron  ║
+╚════════════════════════════════════════════╝

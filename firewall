@@ -1,0 +1,7 @@
+sudo apt update 
+sudo apt install ufw # Installa UFW (Uncomplicated Firewall), un firewall semplice da configurare su Linux.
+sudo ufw status  # Mostra lo stato attuale di UFW (attivo, inattivo, e eventuali regole configurate).                                                     
+sudo ufw enable # Abilita il firewall UFW (attiva la protezione secondo le regole impostate).
+sudo ufw allow out # Consente tutto il traffico in uscita attraverso il firewall UFW.
+sudo ufw status verbose # Mostra lo stato di UFW in modo dettagliato (regole attive, policy di default, porte aperte).
+sudo ss -tuln # Mostra tutte le porte in ascolto e le connessioni attive sul sistema.

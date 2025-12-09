@@ -1,0 +1,176 @@
+/* Importa il font da Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #64ffda;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px rgba(100, 255, 218, 0.5);
+    text-align: center;
+}
+
+.upload-container,
+.dashboard-container {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+    width: 900px;
+    max-width: 95%;
+    margin-bottom: 20px;
+}
+
+/* pagina di caricamento */
+.upload-container {
+    text-align: center;
+}
+
+.upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.btn {
+    border: 2px solid #64ffda;
+    color: #64ffda;
+    background-color: transparent;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background-color: #64ffda;
+    color: #1e1e1e;
+    transform: scale(1.05);
+}
+
+.upload-btn-wrapper input[type="file"] {
+    font-size: 200px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+}
+
+/* dashboard */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #303030;
+}
+
+th {
+    background-color: #272727;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: #232323;
+    transform: translateY(-2px);
+    transition: transform 0.2s ease-in-out;
+}
+
+/* link */
+a {
+    color: #64ffda;
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: rgba(100, 255, 218, 0.1);
+}
+
+a:hover {
+    color: #4caf50;
+    background-color: rgba(76, 175, 80, 0.2);
+    transform: scale(1.1);
+}
+
+/* Nessun file */
+.no-files {
+    text-align: center;
+    font-style: italic;
+    color: #757575;
+}
+
+/* link "Torna indietro" */
+.back-link {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.back-link a {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* Icone */
+i {
+    margin-right: 8px;
+    color: #64ffda;
+}
+
+/* Nome file */
+td:first-child {
+    font-weight: 500;
+    color: #bb86fc;
+}
+
+/* Messaggi flash (riusati in index + dashboard) */
+.flash-messages {
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.flash-message {
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: inline-block;
+    min-width: 260px;
+}
+
+.flash-message.success {
+    background-color: #48bb78;
+    color: #fff;
+}
+
+.flash-message.error {
+    background-color: #e53e3e;
+    color: #fff;
+}

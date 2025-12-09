@@ -1,0 +1,5 @@
+source /home/asse/vm-dashboard/venv/bin/activate
+ 
+cd vm-dashboard/
+ 
+python app.py

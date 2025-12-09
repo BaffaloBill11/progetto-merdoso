@@ -1,0 +1,21 @@
+# Percorso del file di log
+LOGFILE="/var/log/monitor_vm.log"
+
+# Timestamp attuale
+echo "==== $(date) ====" >> $LOGFILE
+
+# Temperatura 
+TEMP=$(sensors | grep 'Package id 0' | awk '{print $4}')
+echo "Temperatura CPU: $TEMP" >> $LOGFILE
+
+# Banda di rete (statistiche RX/TX)
+IFACE="enp0s3"  # cambia se necessario (es: ens33, enp0s3, ecc.)
+RX=$(cat /sys/class/net/$IFACE/statistics/rx_bytes)
+TX=$(cat /sys/class/net/$IFACE/statistics/tx_bytes)
+echo "RX bytes: $RX" >> $LOGFILE
+echo "TX bytes: $TX" >> $LOGFILE
+echo "" >> $LOGFILE
+
+
+
+

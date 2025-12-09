@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carica File</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <h1>Carica un File</h1>
+    <div class="upload-container">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="upload-btn-wrapper">
+                <button class="btn"><i class="fas fa-upload"></i> Seleziona un file</button>
+                <input type="file" name="file" />
+            </div>
+            <br><br>
+            <button type="submit" class="btn"><i class="fas fa-check"></i> Carica</button>
+        </form>
+    </div>
+
+    <!-- Mostra eventuali messaggi flash (es. errori upload) -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    <br>
+    <a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Vai alla Dashboard</a>
+</body>
+</html>

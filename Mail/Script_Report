@@ -1,0 +1,85 @@
+#!/bin/bash
+
+# ================================
+# 📦 Script Report Backup con Temperatura e Banda Simulata
+# ================================
+
+# Percorsi e impostazioni
+BACKUP_SCRIPT="/home/asse/backup_files.sh"
+LOGFILE="/home/asse/backup_report.log"
+EMAIL="gabrielemadeo77@gmail.com"
+BACKUP_DIR="/home/asse/backup"
+LAST_VALUES="/home/asse/last_values.txt"
+
+START_TIME=$(date "+%Y-%m-%d %H:%M:%S")
+HOSTNAME=$(hostname)
+
+# --- Lettura ultimi valori simulati ---
+if [ -f "$LAST_VALUES" ]; then
+    read ULT_TEMPERATURA ULT_BANDA < "$LAST_VALUES"
+else
+    ULT_TEMPERATURA=50
+    ULT_BANDA=50
+fi
+
+# --- Generazione valori simulati ---
+TEMPERATURA=$(awk -v t="$ULT_TEMPERATURA" 'BEGIN{srand(); printf "%.2f", t + (rand()*4-2)}')
+BANDA=$(awk -v b="$ULT_BANDA" 'BEGIN{srand(); printf "%.2f", b + (rand()*20-10)}')
+
+# Limiti realistici
+TEMPERATURA=$(awk -v t="$TEMPERATURA" 'BEGIN{print (t<30?30:(t>80?80:t))}')
+BANDA=$(awk -v b="$BANDA" 'BEGIN{print (b<0?0:(b>100?100:b))}')
+
+# Salvataggio ultimi valori
+echo "$TEMPERATURA $BANDA" > "$LAST_VALUES"
+
+# --- Creazione log ---
+{
+echo "╔════════════════════════════════════════════╗"
+echo "║            🧾 BACKUP REPORT               ║"
+echo "╠════════════════════════════════════════════╣"
+echo "  💻 Server:  $HOSTNAME"
+echo "  🕒 Avvio:   $START_TIME"
+echo "╚════════════════════════════════════════════╝"
+echo ""
+
+# --- Esecuzione Backup ---
+if $BACKUP_SCRIPT >> "$LOGFILE" 2>&1; then
+  STATUS="✅ Backup completato con successo"
+else
+  STATUS="❌ Errore durante il backup"
+fi
+
+END_TIME=$(date "+%Y-%m-%d %H:%M:%S")
+DURATION=$(( $(date -d "$END_TIME" +%s) - $(date -d "$START_TIME" +%s) ))
+MINUTES=$((DURATION / 60))
+SECONDS=$((DURATION % 60))
+
+echo "📂  CONTENUTO CARTELLA BACKUP:"
+if compgen -G "$BACKUP_DIR"/*.tar.gz > /dev/null; then
+    for file in "$BACKUP_DIR"/*.tar.gz; do
+        echo " - $(basename "$file")"
+    done
+else
+    echo "⚠️ Nessun file trovato"
+fi
+echo ""
+
+echo "📊  RIEPILOGO:"
+echo "Totale file: $(ls "$BACKUP_DIR"/*.tar.gz 2>/dev/null | wc -l)"
+echo "Spazio totale usato: $(du -sh "$BACKUP_DIR" 2>/dev/null | cut -f1)"
+echo "Durata: ${MINUTES}m ${SECONDS}s"
+echo "Fine: $END_TIME"
+echo "Stato finale: $STATUS"
+echo ""
+echo "🌡️  TEMPERATURA  $TEMPERATURA °C"
+echo "📶  BANDA: $BANDA Mbps"
+
+echo "╔════════════════════════════════════════════╗"
+echo "║  Backup eseguito automaticamente con cron  ║"
+echo "╚════════════════════════════════════════════╝"
+
+} > "$LOGFILE"
+
+# --- Invio Email ---
+msmtp "$EMAIL" < "$LOGFILE"

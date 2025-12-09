@@ -1,0 +1,1 @@
+Il progetto utilizza un ambiente virtuale Python ( venv) per isolare le dipendenze dall'impianto di sistema, così ogni installazione necessaria viene installata localmente nella cartella del progetto

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1><i class="fas fa-tachometer-alt"></i> Dashboard File Caricati</h1>
+
+    <!-- MESSAGGI FLASH (conferma upload/delete) -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="dashboard-container">
+
+        <!-- BARRA DI RICERCA -->
+        <form method="get"
+              action="{{ url_for('dashboard') }}"
+              style="margin-bottom: 20px; display:flex; gap:10px;">
+            <input type="text"
+                   name="q"
+                   placeholder="Cerca file..."
+                   value="{{ search_query or '' }}"
+                   style="flex:1; padding:8px; border-radius:6px; border:1px solid #303030; background-color:#121212; color:#e0e0e0;">
+            <button type="submit"
+                    style="padding:8px 14px; border:none; border-radius:6px; background-color:#64ffda; color:#121212; cursor:pointer;">
+                <i class="fas fa-search"></i> Cerca
+            </button>
+            {% if search_query %}
+                <a href="{{ url_for('dashboard') }}"
+                   style="padding:8px 14px; border-radius:6px; background-color:#333; color:#fff; text-decoration:none;">
+                    Pulisci
+                </a>
+            {% endif %}
+        </form>
+
+        {% if files_data %}
+            <table>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-file"></i> Nome File</th>
+                        <th><i class="fas fa-calendar-alt"></i> Data di Caricamento</th>
+                        <th><i class="fas fa-weight"></i> Peso</th>
+                        <th><i class="fas fa-cog"></i> Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in files_data %}
+                        <tr>
+                            <td>{{ file.filename }}</td>
+                            <td>{{ file.upload_date }}</td>
+                            <td>{{ file.file_size }}</td>
+                            <td>
+                                <a href="{{ url_for('download_file', filename=file.filename) }}">
+                                    <i class="fas fa-download"></i> Scarica
+                                </a>
+
+                                <!-- Bottone ELIMINA (POST) -->
+                                <form action="{{ url_for('delete_file', filename=file.filename) }}"
+                                      method="post"
+                                      style="display:inline;">
+                                    <button type="submit"
+                                            onclick="return confirm('Sei sicuro di voler eliminare questo file?');"
+                                            style="margin-left:8px; padding:6px 10px; border:none; border-radius:6px; background-color:#e53e3e; color:#fff; cursor:pointer;">
+                                        <i class="fas fa-trash"></i> Elimina
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-files">
+                <i class="fas fa-exclamation-triangle"></i>
+                Nessun file caricato ancora.
+            </p>
+        {% endif %}
+    </div>
+    <div class="back-link">
+        <a href="{{ url_for('index') }}"><i class="fas fa-arrow-left"></i> Torna alla pagina di caricamento</a>
+    </div>
+</body>
+</html>

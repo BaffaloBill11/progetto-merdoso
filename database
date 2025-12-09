@@ -1,0 +1,5 @@
+sudo docker exec -it mysql_container mysql -u asse -p
+sudo docker start mysql_container
+USE visualizza_file_db;
+SHOW TABLES;
+SELECT * FROM files;

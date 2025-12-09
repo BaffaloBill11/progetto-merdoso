@@ -1,0 +1,43 @@
+#!/bin/bash
+
+# Cartella con i file caricati
+SRC="/home/asse/vm-dashboard/data"
+
+# Cartella dove salvare i backup
+USER_HOME="/home/$(logname)"
+DEST="$USER_HOME/backup"
+
+# Crea cartella di destinazione se non esiste
+mkdir -p "$DEST"
+
+for FILE in "$SRC"/*; do
+  if [ -f "$FILE" ]; then
+    BASENAME=$(basename "$FILE")
+    ARCHIVE_NAME="$DEST/${BASENAME}.tar.gz"
+
+    # Dimensione del file originale
+    SIZE_ORIG=$(stat -c %s "$FILE")
+
+    if [ -e "$ARCHIVE_NAME" ]; then
+      SIZE_BACKUP=$(tar -tvf "$ARCHIVE_NAME" | grep -F "$BASENAME" | awk '{print $3}')
+
+      if [ "$SIZE_ORIG" -eq "$SIZE_BACKUP" ]; then
+        echo "Backup esistente e file stesso peso: salto $ARCHIVE_NAME"
+        continue
+      else
+        echo "Backup esistente ma file modificato, aggiorno $ARCHIVE_NAME"
+        rm "$ARCHIVE_NAME"
+      fi
+    fi
+
+    # Crea backup
+    if tar -czf "$ARCHIVE_NAME" -C "$SRC" "$BASENAME"; then
+      echo "Backup creato: $ARCHIVE_NAME"
+    else
+      echo "ERRORE: impossibile creare backup per $BASENAME" >&2
+    fi
+  fi
+done
+
+# Cancella backup più vecchi di 7 giorni
+find "$DEST" -name "*.tar.gz" -type f -mtime +7 -delete
